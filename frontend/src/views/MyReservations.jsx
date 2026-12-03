@@ -8,18 +8,20 @@ import { RESERVATION_STATUS, formatDate } from "../labels";
 
 const ITEMS_PER_PAGE = 5;
 
-export default function MyReservations() {
+// user = l'utilisateur connecté (passé par App : <View user={user} />)
+export default function MyReservations({ user }) {
     const [reservations, setReservations] = useState();
     const [page, setPage] = useState(1);
     const [toCancel, setToCancel] = useState(null);
     const [error, setError] = useState("");
 
-    // Le backend ne renvoie QUE les reservations de l'utilisateur connecté
+    // userId : un admin reçoit TOUTES les réservations, on ne garde donc que les siennes.
+    // Pour un user, le backend force déjà son propre id (sécurité), le filtre ne change rien.
     useEffect(() => {
-        apiFetch(`/reservations?page=${page}&itemsPerPage=${ITEMS_PER_PAGE}&sort=-startDate`)
+        apiFetch(`/reservations?page=${page}&itemsPerPage=${ITEMS_PER_PAGE}&sort=-startDate&userId=${user.id}`)
             .then(response => response.json())
             .then(data => setReservations(data));
-    }, [page]);
+    }, [page, user.id]);
 
     function handleCancel() {
         apiFetch("/reservations/" + toCancel.id, {
