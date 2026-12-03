@@ -7,7 +7,10 @@ class Equipment extends Model { }
 Equipment.init({
     name: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: false,
+        validate: {
+            notEmpty: {msg: "Le nom est obligatoire"}
+        }
     },
     description: DataTypes.TEXT,
     status: {

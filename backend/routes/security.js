@@ -31,7 +31,7 @@ router.post("/login", async (req, res) => {
     const user = await User.findOne({ where: { email } });
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
-        return res.status(401).json({error: "Indentifiants invalides"});
+        return res.status(401).json({error: "Identifiants invalides"});
     }
 
     const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: "1h" });

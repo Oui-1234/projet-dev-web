@@ -35,7 +35,13 @@ Reservation.init({
     validate: {
         datesInOrder() {
             if (this.endDate < this.startDate) {
-                throw new Error("End date must be after start date");
+                throw new Error("La date de fin ne peut pas être avant la date de début");
+            }
+        },
+        startNotInPast() {
+            const today = new Date().toISOString().slice(0, 10);
+            if (this.isNewRecord && this.startDate < today) {
+                throw new Error("La date de début ne peut pas être dans le passé");
             }
         }
     }

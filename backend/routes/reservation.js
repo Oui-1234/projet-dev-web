@@ -56,8 +56,8 @@ router.post('', async (req, res) => {
         await reservation.validate();
 
         const equipment = await Equipment.findByPk(equipmentId);
-        if (!equipment) return res.status(422).json({ equipmentId: ["Equipment not found"] });
-        if (equipment.status !== "available") return res.status(422).json({ equipmentId: ["Equipment not available"] });
+        if (!equipment) return res.status(422).json({ equipmentId: ["Équipement introuvable"] });
+        if (equipment.status !== "available") return res.status(422).json({ equipmentId: ["Équipement non disponible"] });
         const overlap = await Reservation.findOne({
             where: {
             equipmentId,
@@ -66,7 +66,7 @@ router.post('', async (req, res) => {
             endDate: { [Op.gte]: startDate }
             }
         });
-        if (overlap) return res.status(409).json({ message: "Equipment already reserved for the selected dates" });
+        if (overlap) return res.status(409).json({ message: "Équipement déjà réservé sur ces dates" });
 
         await reservation.save();
         res.status(201).json(reservation);
@@ -103,7 +103,7 @@ router.patch('/:id', async (req, res) => {
 
     const allowed = transitions[reservation.status] || [];
     if (!allowed.includes(status)) {
-        return res.status(422).json({ status: [`Invalid transition from ${reservation.status} to ${status}`] });
+        return res.status(422).json({ status: [`Passage de ${reservation.status} à ${status} interdit`] });
     }
 
     reservation.status = status;

@@ -9,6 +9,9 @@ Category.init({
         type: DataTypes.STRING,
         unique: true,
         allowNull: false,
+        validate: {
+            notEmpty: {msg: "Le nom est obligatoire"}
+        }
     },
     description: DataTypes.TEXT
 }, {

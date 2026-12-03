@@ -10,9 +10,10 @@ services:
       - 3000:3000
     environment:
       DATABASE_URL: postgres://user:password@database:5432/db_name
-      JWT_SECRET: oui
+      JWT_SECRET: "2998b44950ad5b9793cf6e47d12aa7c90f0e2690a04e19591503b7abeb8edb9a"
     depends_on:
-      - database
+      database:
+        condition: service_healthy
 
   
   frontend:
@@ -32,6 +33,10 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_USER: user
       POSTGRES_DB: db_name
-
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U user -d db_name"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
 volumes:
   db-data: {}

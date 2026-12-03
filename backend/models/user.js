@@ -16,14 +16,14 @@ User.init({
         unique: true,
         allowNull: false,
         validate: {
-            isEmail: true
+            isEmail: { msg: "L'adresse email n'est pas valide" }
         }
     },
     password: {
         type: DataTypes.STRING,
         allowNull: false,
         validate: {
-            notEmpty: true,
+            notEmpty: { msg: "Le mot de passe est obligatoire" },
         }
     },
     lastname: DataTypes.STRING,

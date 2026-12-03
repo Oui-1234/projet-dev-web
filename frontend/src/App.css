@@ -135,3 +135,33 @@ input,select,textarea {
         background: #ffffff;
     }
 }
+
+/* La page commence en haut et garde toujours la même largeur */
+body {
+    display: block;
+    place-items: normal;
+}
+
+h1 {
+    font-size: 2.4em;
+    margin: 0 0 1.5rem;
+}
+
+/* Page affichée : bouton du menu bien visible */
+.menu .active {
+    background-color: #646cff;
+    color: white;
+}
+
+/* Thème clair : boutons lisibles (texte foncé sur fond clair) */
+@media (prefers-color-scheme: light) {
+    .button {
+        background-color: #e4e4ee;
+        color: #213547;
+    }
+
+    .button.danger {
+        background-color: #e5484d;
+        color: white;
+    }
+}

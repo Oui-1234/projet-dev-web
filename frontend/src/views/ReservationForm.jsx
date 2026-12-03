@@ -13,6 +13,7 @@ const DEFAULT_ITEM = {
 export default function ReservationForm({ equipment, onDone, onCancel }) {
     const [item, setItem] = useState(DEFAULT_ITEM);
     const [error, setError] = useState("");
+    const today = new Date().toISOString().slice(0, 10);
 
     function handleChange(event) {
         const key = event.currentTarget.name;
@@ -47,10 +48,12 @@ export default function ReservationForm({ equipment, onDone, onCancel }) {
     return <form onSubmit={handleSubmit}>
         <h3>Réserver : {equipment.name}</h3>
         <label>
-            Du <input type="date" name="startDate" required value={item.startDate} onChange={handleChange} />
+            Du <input type="date" name="startDate" required min={today}
+                value={item.startDate} onChange={handleChange} />
         </label>
         <label>
-            Au <input type="date" name="endDate" required value={item.endDate} onChange={handleChange} />
+            Au <input type="date" name="endDate" required min={item.startDate || today}
+                value={item.endDate} onChange={handleChange} />
         </label>
         <textarea name="comment" placeholder="Commentaire (optionnel)"
             value={item.comment} onChange={handleChange}></textarea>
